@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T15:20:00.000Z",
+  "updatedAt": "2026-12-06T06:30:00.000Z",
   "entries": [
     {
       "id": "20261120-open1",
@@ -80,6 +80,14 @@
       "title": "체리 순서 규칙을 바꿨다",
       "body": "처음엔 누를 때마다 두 체리가 번갈아 뛰었다.\n앞 체리가 여러 번 뛰어 꼬이는 경우가 생겼다.\n뒤에 있는 체리가 먼저 뛰게 수정했다.",
       "link": "https://lumimori38.github.io/sakuranbo/"
+    },
+    {
+      "id": "tmi-20261206-cheki",
+      "tag": "TMI",
+      "date": "2026-12-06",
+      "title": "다들 정리정돈 잘하시나요?",
+      "body": "제 포카와 체키는 뒤죽박죽이네요.\n오늘도 아무 체키나 들고 나왔어요.\n나랑 예절샷 찍을 사람?",
+      "link": "https://lumimori38.github.io/cheki-sort/"
     }
   ]
 }
