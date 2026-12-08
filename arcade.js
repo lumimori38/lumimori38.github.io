@@ -73,13 +73,19 @@
   };
   const snd = Object.assign({}, DEFAULT_SND, store.get("arcade_sound", {}));
   let ctx = null, master, bgmBus, sfxBus, bgmTimer = null, bgmPlaying = false, nextTime = 0, step = 0;
+  function playbackSession() {
+    try {
+      if (navigator.audioSession) navigator.audioSession.type = "playback";
+    } catch (e) {}
+  }
   function ensureCtx() {
     if (ctx) return ctx;
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
+    playbackSession();
     ctx = new AC;
     master = ctx.createGain();
-    master.gain.value = 1;
+    master.gain.value = document.hidden ? 0 : 1;
     master.connect(ctx.destination);
     bgmBus = ctx.createGain();
     sfxBus = ctx.createGain();
@@ -359,24 +365,39 @@
   }
   function wake() {
     if (!ctx || !unlocked || !snd.on) return;
+    playbackSession();
+    if (master) master.gain.setTargetAtTime(document.hidden ? 0 : 1, ctx.currentTime, .03);
     if (ctx.state !== "running") ctx.resume().catch(() => {});
     if (!bgmTimer) startBGM();
   }
+  let missedTaps = 0;
   function wakeOnTap(e) {
     if (!ctx || !unlocked || !snd.on) return;
     if (e.type === "pointerdown" && e.pointerType !== "mouse") return;
     if (ctx.state === "running") {
+      missedTaps = 0;
       if (!bgmTimer) startBGM();
       return;
     }
-    rebuildAudio();
+    const ua = navigator.userActivation;
+    if (ua && !ua.isActive) return;
+    if (ctx.state === "closed" || missedTaps >= 1) {
+      missedTaps = 0;
+      rebuildAudio();
+      return;
+    }
+    missedTaps++;
+    wake();
   }
   [ "pointerdown", "touchend", "keydown" ].forEach(ev => window.addEventListener(ev, wakeOnTap, true));
   document.addEventListener("visibilitychange", () => {
-    if (!ctx) return;
+    if (!ctx || !master) return;
     if (document.hidden) {
-      ctx.suspend().catch(() => {});
-    } else wake();
+      master.gain.setTargetAtTime(0, ctx.currentTime, .03);
+    } else {
+      master.gain.setTargetAtTime(1, ctx.currentTime, .03);
+      wake();
+    }
   });
   window.addEventListener("pageshow", wake);
   window.addEventListener("focus", wake);
