@@ -214,7 +214,7 @@ let cat = "all", sort = "new", q = "";
 
 const norm = v => String(v || "").toLowerCase().replace(/\s+/g, "");
 
-const hit = i => !q || norm([ i.title, i.sub, (CATS[i.cat] || {}).name, ...i.tags || [] ].join(" ")).includes(q);
+const hit = i => !q || norm([ i.title, i.sub, i.desc, (CATS[i.cat] || {}).name, ...i.tags || [] ].join(" ")).includes(q);
 
 $("stats").innerHTML = Object.entries(CATS).map(([k, v]) => `${v.one || v.en.slice(0, -1)} ${count(k)}`).join("<br>");
 
