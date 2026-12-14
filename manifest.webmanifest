@@ -1,7 +1,7 @@
 {
   "name": "루미 오락실",
   "short_name": "루미 오락실",
-  "description": "쓸데없이 진심인 B급 콘텐츠 모음 (lumimori38)",
+  "description": "쓸데없이 진심인 B급 콘텐츠 오락실. 덕질 게임부터 엉뚱한 테스트, 쉬어 가는 이야기, 쓸모 있는 툴까지 폰에서 바로 한 판.",
   "lang": "ko",
   "start_url": "/?source=homescreen",
   "scope": "/",
