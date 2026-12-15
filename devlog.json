@@ -39,7 +39,7 @@
       "date": "2026-11-21",
       "title": "'이거 너무 어려워'라는 말",
       "body": "조작, 난이도, 폰트 다 지적받았습니다.\n폰트는 갈무리11로 바꿨고,\n난이도는 속도와 아이템 수로 다시 맞췄어요.",
-      "link": "https://lumimori38.github.io/musa-landing/"
+      "link": "https://lumiarcade.app/musa-landing/"
     },
     {
       "id": "dev-20261126-firebase",
@@ -47,7 +47,7 @@
       "date": "2026-11-26",
       "title": "Firebase를 처음 써 봤어요",
       "body": "모두 같은 화면을 보려면 서버가 필요했거든요.\n회사에서 구경만 하던 걸 직접 써 보다니.\n실시간 반영 확인 <- 이 부분 진짜 감동",
-      "link": "https://lumimori38.github.io/meet-time/"
+      "link": "https://lumiarcade.app/meet-time/"
     },
     {
       "id": "dev-20261123-border",
@@ -55,7 +55,7 @@
       "date": "2026-11-23",
       "title": "블록 테두리를 빼 봤어요",
       "body": "처음엔 블록마다 까만 테두리가 있었는데요.\n빼고 나니 오히려 눈에 더 잘 들어오더라고요.\n여러분은 어느 쪽이 좋으세요?",
-      "link": "https://lumimori38.github.io/bangkok-temple/"
+      "link": "https://lumiarcade.app/bangkok-temple/"
     },
     {
       "id": "dev-20261120-linebreak",
@@ -79,7 +79,7 @@
       "date": "2026-12-05",
       "title": "체리 순서 규칙을 바꿨어요",
       "body": "처음엔 누를 때마다 체리가 번갈아 뛰었는데요.\n앞 체리가 여러 번 뛰면서 꼬일 때가 있었어요.\n이제 뒤에 있는 체리가 먼저 뛰게 바꿨습니다.",
-      "link": "https://lumimori38.github.io/sakuranbo/"
+      "link": "https://lumiarcade.app/sakuranbo/"
     },
     {
       "id": "tmi-20261206-cheki",
@@ -119,7 +119,7 @@
       "date": "2026-12-13",
       "title": "재료가 너무 잘 도망가도 문제",
       "body": "잡히는 규칙 세 가지를 만들어 봤어요.\n직접 잡아 보고 고른 건 확률 방식!\n비밀인데, 네 번 피하면 꼭 잡힙니다.",
-      "link": "https://lumimori38.github.io/mala-pot/"
+      "link": "https://lumiarcade.app/mala-pot/"
     }
   ]
 }

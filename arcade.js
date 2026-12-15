@@ -4,7 +4,7 @@
     owner: "lumimori38",
     repo: "lumimori38.github.io",
     branch: "main",
-    url: "https://lumimori38.github.io/"
+    url: "https://lumiarcade.app/"
   };
   const store = {
     get(k, d) {
