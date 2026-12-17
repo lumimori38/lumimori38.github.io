@@ -602,7 +602,7 @@
       icon: "arrow"
     },
     DEV: {
-      ko: "개발·디자인 기록",
+      ko: "기획·개발·디자인 기록",
       color: "#1f8fd6",
       icon: "tool"
     },
