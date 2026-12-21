@@ -31,7 +31,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="/style.css?v=19">
+<link rel="stylesheet" href="/style.css?v=20">
 </head>
 <body>
 <div class="wrap">
@@ -223,7 +223,31 @@ const norm = v => String(v || "").toLowerCase().replace(/\s+/g, "");
 
 const hit = i => !q || norm([ i.title, i.sub, i.desc, (CATS[i.cat] || {}).name, ...i.tags || [] ].join(" ")).includes(q);
 
-$("stats").innerHTML = Object.entries(CATS).map(([k, v]) => `${v.one || v.en.slice(0, -1)} ${count(k)}`).join("<br>");
+const statVals = Object.keys(CATS).map(count);
+
+function rollStats(vals) {
+  const len = String(Math.max(...vals)).length;
+  $("stats").innerHTML = Object.values(CATS).map(v => `<span>${v.one || v.en.slice(0, -1)}</span><b>${"<i></i>".repeat(len)}</b>`).join("");
+  const nums = [ ...$("stats").querySelectorAll("b") ];
+  const draw = p => nums.forEach((b, k) => {
+    const s = String(Math.round(vals[k] * p)).padStart(len);
+    [ ...b.children ].forEach((c, n) => c.textContent = s[n].trim());
+  });
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return draw(1);
+  const id = rollStats.id = (rollStats.id || 0) + 1;
+  let t0;
+  const step = t => {
+    if (id !== rollStats.id) return;
+    t0 ??= t;
+    const p = Math.min(1, (t - t0) / 800);
+    draw(p);
+    if (p < 1) requestAnimationFrame(step);
+  };
+  draw(0);
+  requestAnimationFrame(step);
+}
+
+rollStats(statVals);
 
 $("tabs").innerHTML = [ [ "all", "전체", ITEMS.length ], ...Object.entries(CATS).map(([k, v]) => [ k, v.name, count(k) ]) ].map(([k, n, c]) => `<button class="tab" type="button" data-k="${k}">${n}<span class="n">${c}</span></button>`).join("");
 
