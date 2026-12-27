@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T16:46:00.000Z",
+  "updatedAt": "2026-12-27T16:51:00.000Z",
   "entries": [
     {
       "id": "20261120-open1",
@@ -42,7 +42,7 @@
       "link": "https://lumiarcade.app/musa-landing/"
     },
     {
-      "id": "dev-20261126-firebase",
+      "id": "zdev-20261126-firebase",
       "tag": "DEV",
       "date": "2026-11-26",
       "title": "Firebase를 처음 써 봤어요",
@@ -50,7 +50,7 @@
       "link": "https://lumiarcade.app/meet-time/"
     },
     {
-      "id": "dev-20261123-border",
+      "id": "zdev-20261123-border",
       "tag": "DEV",
       "date": "2026-11-23",
       "title": "블록 테두리를 빼 봤어요",
@@ -114,7 +114,7 @@
       "link": ""
     },
     {
-      "id": "dev-20261213-mala",
+      "id": "zdev-20261213-mala",
       "tag": "DEV",
       "date": "2026-12-13",
       "title": "재료가 너무 잘 도망가도 문제",
@@ -138,9 +138,9 @@
       "link": ""
     },
     {
-      "id": "dev-20261215-shortcut",
+      "id": "zdev-20261216-shortcut",
       "tag": "DEV",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "title": "단축어를 처음 써 봤어요",
       "body": "진짜 알람까지 맞춰 주고 싶었거든요.\n'몇 시로 설정하겠습니까?'만 계속 뜨다가,\n동작 하나를 더 넣으니 드디어 알람이 생겼어요!",
       "link": "https://lumiarcade.app/alarm-left/"
@@ -154,7 +154,7 @@
       "link": "https://lumiarcade.app/continue/"
     },
     {
-      "id": "dev-20261219-lightroom",
+      "id": "zdev-20261219-lightroom",
       "tag": "DEV",
       "date": "2026-12-19",
       "title": "필터는 라이트룸으로 맞췄어요",
@@ -178,7 +178,7 @@
       "link": ""
     },
     {
-      "id": "dev-20261228-blender",
+      "id": "zdev-20261228-blender",
       "tag": "DEV",
       "date": "2026-12-28",
       "title": "블렌더 도장깨기 완",
